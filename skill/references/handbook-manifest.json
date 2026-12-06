@@ -1,9 +1,9 @@
 {
-  "commit": "6f175c82be10dcc5a4c16e080a1afe36380c6869",
+  "commit": "93aff680e45238a14202aef0a09e45dbbc95db2b",
   "files": [
     {
       "path": "README.md",
-      "sha256": "d77d53fb8db9a17990cdee944427f27634be56af148edf4d58a58b94aab3fc25"
+      "sha256": "9f15b9bec9877f8340b0089dc923100704097e06423d7fec8e94cb79ad2e3eb9"
     },
     {
       "path": "benchmarks/overview.md",
@@ -12,6 +12,10 @@
     {
       "path": "bridge-to-vla/overview.md",
       "sha256": "61a99c0ae3f540bee3ec5d84c46540d7505f95916e3f63a78ef7de13d28f2a44"
+    },
+    {
+      "path": "cheat-sheet/evidence-notes.md",
+      "sha256": "7d7ca26a59a6601ddc170f2886efdd13ad8bd79c38ac0df0704539dc946b8ed6"
     },
     {
       "path": "cheat-sheet/ontology.md",
@@ -35,7 +39,7 @@
     },
     {
       "path": "crossing/autoresearch-vs-preregistration/overview.md",
-      "sha256": "db11f0f6d43e095e307a820015b55d44e46174fcc2ae4bca50079db0606db9de"
+      "sha256": "2358516eee709fcfb88a68698be16d0382987f1c526d06b95d8454e0bc3ea200"
     },
     {
       "path": "crossing/explicit-factors-vs-e2e/overview.md",
@@ -103,7 +107,7 @@
     },
     {
       "path": "foundations/causal-structural/overview.md",
-      "sha256": "c5cf4e991bd6a3e131693f5502d27ee740cc798b305315cee1d967561f46f236"
+      "sha256": "ea7b88048cda4469ef6ec244a4969c721557070664aefe8a401ee1971b5b46d4"
     },
     {
       "path": "foundations/causal-structural/regime-switching-pricing-kernel.md",
@@ -279,7 +283,7 @@
     },
     {
       "path": "foundations/evaluation-benchmarks/overview.md",
-      "sha256": "98d06bf43151238761005980544eb6089c147825f86f4d3d25b20223fa2c3ffd"
+      "sha256": "dac635a2cca31be03806df50b086fa1c8ba8f662548882edf2e5a1b3ccaf4d77"
     },
     {
       "path": "foundations/evaluation-benchmarks/point-in-time-encoders.md",
@@ -296,6 +300,10 @@
     {
       "path": "foundations/evaluation-benchmarks/rare-replay-smscp.md",
       "sha256": "115fdecf9441f496368cd6eeaca7c3698a9bb3aaf216c6c10614b1c2a4f01279"
+    },
+    {
+      "path": "foundations/evaluation-benchmarks/reasoning-budget-value-framework.md",
+      "sha256": "b21aa13c6c2318ec0b985b350f1991234cded7650867c9217c921b2a73aadb80"
     },
     {
       "path": "foundations/evaluation-benchmarks/retrospective-analysis-of-team-following-trading-profitability-in-pumpfun-meme-coins-using-funding-networks.md",
@@ -343,7 +351,7 @@
     },
     {
       "path": "foundations/factor-mining/alphaagent.md",
-      "sha256": "07d92602323b7732eddf7ab7a95c220e3cf1bbc8d7cd3e1019dc8ddfded0a17a"
+      "sha256": "39928983c3a999209a146ee23ad7f717d7b18816b99524919ed2b5fc405aee00"
     },
     {
       "path": "foundations/factor-mining/alphaagentevo.md",
@@ -799,7 +807,7 @@
     },
     {
       "path": "foundations/llm-agentic/finagent.md",
-      "sha256": "ebeac425fbf5b773c019239b6c18da4fab415d55fca40435c6dae93173d2ec56"
+      "sha256": "eb3d16439714f11433106d16e088518b8ab7b16cc2b274ad430f2e2deb992e06"
     },
     {
       "path": "foundations/llm-agentic/finbert-llm-gpt-5-4-mini-claude-sonnet-4-ridge.md",
@@ -906,6 +914,10 @@
       "sha256": "e71bf9bac5cbe4aaba873abe96d8714d0579c6d7a631191a9223776b0e5d80da"
     },
     {
+      "path": "foundations/llm-agentic/nolbert-calls-2023.md",
+      "sha256": "6df1654118d951f7d401ed7e52f63f0e359e40e460a1be05e373d3e67e280215"
+    },
+    {
       "path": "foundations/llm-agentic/one-shot-em.md",
       "sha256": "c8a475df3b04099a186b7edb42981fa3490ff3f5bfa67c248f6316d86ee68ba6"
     },
@@ -915,7 +927,7 @@
     },
     {
       "path": "foundations/llm-agentic/overview.md",
-      "sha256": "694ffb357ebe14f43b588c165da05d84541f82f4a8721cdb0f4a00d1544e566c"
+      "sha256": "2a3a31b6e5df2fccde7a2429e67301e1e9fa881141c0c6ec147be6a861c69cab"
     },
     {
       "path": "foundations/llm-agentic/pokerskill.md",
@@ -936,6 +948,10 @@
     {
       "path": "foundations/llm-agentic/rd-agent-q.md",
       "sha256": "692953f64c01bf0ef09373e1468407fca3959b214fe376208bacb1280b9c52c0"
+    },
+    {
+      "path": "foundations/llm-agentic/rolecast.md",
+      "sha256": "38a54d66080c462befe9b7265ba71235ee28dcf68bdfb5539ada4dab41d9fa58"
     },
     {
       "path": "foundations/llm-agentic/skillopt.md",
@@ -959,7 +975,7 @@
     },
     {
       "path": "foundations/llm-agentic/tradingagents.md",
-      "sha256": "4983bdd231ac4a20d7515fc322289f936754e25049bc49701637f9f99750184c"
+      "sha256": "bed432b6067d0c11ca8a963bae644374b7359f555f4e37fb3b3ad3952db45cf0"
     },
     {
       "path": "foundations/llm-agentic/trr.md",
@@ -1191,7 +1207,7 @@
     },
     {
       "path": "foundations/overview.md",
-      "sha256": "65b9b9c5b868102210da003863c186555ba9fad38fe4716b8d59f9b2750052a6"
+      "sha256": "5729a1f4c12750631962c89f9afd1caf1a0c0dd8680d39c976c1b86f5b7a1f95"
     },
     {
       "path": "foundations/portfolio-optimization/2024-jfqa-1-n.md",
@@ -1247,7 +1263,7 @@
     },
     {
       "path": "foundations/portfolio-optimization/bpqp.md",
-      "sha256": "806595534acb0a5ea025798e340e18cf80c339e43ef3c3b30ff95af2a5df859f"
+      "sha256": "34faa9ed3e8e2da7f8c08efb6cef1280a86a6cd55986d58511bc64d14a0b1cc5"
     },
     {
       "path": "foundations/portfolio-optimization/cast.md",
@@ -1264,6 +1280,10 @@
     {
       "path": "foundations/portfolio-optimization/ctgan-cvar.md",
       "sha256": "529deab5dc927a05b2c9f5e6fde7e483138b307ee9d434a297139a427367fc28"
+    },
+    {
+      "path": "foundations/portfolio-optimization/cvar-regret-dfl-spo.md",
+      "sha256": "d4f16d439d20de35a0babacbd65158b27abc6f413351ff83b6627b06fdffef27"
     },
     {
       "path": "foundations/portfolio-optimization/dar4020.md",
@@ -1363,7 +1383,7 @@
     },
     {
       "path": "foundations/portfolio-optimization/overview.md",
-      "sha256": "c76bc5a26f93b9fc5fadfe12f1b2fe403d911585021a7443c09beab342f7822f"
+      "sha256": "6fa958eeecbb883ee805500b0964d0ba356f0197b6345b13292c62e7d2669cbe"
     },
     {
       "path": "foundations/portfolio-optimization/pauli-correlation-encoding-pce-dpce.md",
@@ -1380,6 +1400,10 @@
     {
       "path": "foundations/portfolio-optimization/rienet.md",
       "sha256": "3a7c04722dfe1facbc1ec8a1efb8187f5e95eee857d4e0bd3c4ffabd06dd4d61"
+    },
+    {
+      "path": "foundations/portfolio-optimization/risk-weighted-procrustes-geometric-mean-alignment-transport.md",
+      "sha256": "9b9fd4b56d5619a01cded5dae36c42dbd8c5d0ced7b32cb1ae97868a8d2f5d51"
     },
     {
       "path": "foundations/portfolio-optimization/rnn-operator-map.md",
@@ -1436,6 +1460,10 @@
     {
       "path": "foundations/reinforcement-learning/agentic-rl-dqn-reinforce-shap.md",
       "sha256": "bb524b111c6e0baaa822a144819c8db91178e76307cb4fb4cc89048a39173324"
+    },
+    {
+      "path": "foundations/reinforcement-learning/allocflow.md",
+      "sha256": "237f5259fade1a9eb790df8a09858068374cdbf4d50b81ed3783494736e2efb3"
     },
     {
       "path": "foundations/reinforcement-learning/alphaquanter.md",
@@ -1567,7 +1595,7 @@
     },
     {
       "path": "foundations/reinforcement-learning/overview.md",
-      "sha256": "28598ce4cbdb1c5a8d0169e9f8fc8c45386716b94c5bbac5ead348a5bdb59dd2"
+      "sha256": "8be12d5788b5d5a56cc4dc6d583ef7c74e61531b6bcbc1dcc33b765fd69125a2"
     },
     {
       "path": "foundations/reinforcement-learning/plpg-mc-ppo-hmm.md",
@@ -1907,7 +1935,7 @@
     },
     {
       "path": "foundations/time-series-forecasting/overview.md",
-      "sha256": "1bb4f2e9a324c9c0313779288d03247488f071424c332f47be89dabd3fd47a69"
+      "sha256": "e5123b7ed4972881e9f88a6f5210fcda33e6b3cffe8505344ebc6dc5813bacc5"
     },
     {
       "path": "foundations/time-series-forecasting/portfoliomaster.md",
@@ -1987,7 +2015,7 @@
     },
     {
       "path": "foundations/time-series-forecasting/time-moe.md",
-      "sha256": "82698d1cf6c2b0cfa3c5e054cbf9f5f47015e8f69f092aad550c973456f6a653"
+      "sha256": "0bffe1e8acfbeba2604e5989f5180bfb7521d9d86ef57ba2b543a3e5392314c9"
     },
     {
       "path": "foundations/time-series-forecasting/timedart.md",
@@ -2055,7 +2083,7 @@
     },
     {
       "path": "guides/llm-agentic.md",
-      "sha256": "9e116b0f8231b8f5949ddd457175e3fd411a3c64455bdbcf433a267819cb1a04"
+      "sha256": "b944a4ee0ca70f49f35f2aa2e0aac771bbe3e1de28015976b39efd8c86afb87b"
     },
     {
       "path": "guides/market-microstructure.md",
@@ -2106,8 +2134,12 @@
       "sha256": "ac87b80aa5fe303be9cf34e90a934289adbe6befa2cecab0a8b028f7a695f6f0"
     },
     {
+      "path": "radar/arxiv/2026-W49.md",
+      "sha256": "4fe09e1d6d00b73bcfde1bbdb9844e175d6fa5ef5b0362a50f62788d9de285a2"
+    },
+    {
       "path": "radar/arxiv/overview.md",
-      "sha256": "79c207047e17dfc1f5e1b6dcd0f70eb754f1271669b878d9aaa342eb7a5f671c"
+      "sha256": "d71efa8756343807db6736d06c9a48749ea34c5d298248fa3bfaf416a986692c"
     },
     {
       "path": "radar/journals/2026-W30.md",
@@ -2182,8 +2214,12 @@
       "sha256": "1a08f85b9cd95fe210dc62a51e935d3faca5a266f7489a2a16a092da12938184"
     },
     {
+      "path": "radar/journals/2026-W49.md",
+      "sha256": "ecace06a4fb624dec93f8861605e02891e447fe7bee21cf406e63743f5885a75"
+    },
+    {
       "path": "radar/journals/overview.md",
-      "sha256": "71642835075bea53b0691bf9d7968cc6dbb04df23a82e20392a275eab7824a75"
+      "sha256": "5a5d2767477603e3b14bc161dd5483f6fa7e47a3350fa4d1e2477fed0ca7442c"
     },
     {
       "path": "radar/overview.md",
@@ -2226,8 +2262,12 @@
       "sha256": "e10a1cc585c4983af800cfdb9fe2f412f83cbf9af004119aa0ff690aca783e93"
     },
     {
+      "path": "radar/practitioner/2026-W49.md",
+      "sha256": "549e46ed8298b1400d29f6836fb7bd57b4067db9d58aec89dfcc87dd000dce2f"
+    },
+    {
       "path": "radar/practitioner/overview.md",
-      "sha256": "f4372797223a53f38b56b71d99dcbcd4d410535ef41abee3b46340a838d19afd"
+      "sha256": "6b2e47c916497daab33486566b1f3d7f70dc8de28dcaf79f357436520600b6bd"
     },
     {
       "path": "reports/deep-research/2026-07-22-autoresearch-audit.md",
