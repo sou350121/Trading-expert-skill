@@ -37,27 +37,95 @@ def remote_skill(root):
     return revision
 
 
+def evidence_from_blob(blob):
+    """Extract whole statements, preserving each statement's own source line."""
+    sections = {}
+    active = None
+    fence = ""
+    comment = False
+    claim = None
+    for n, raw in enumerate(blob.decode("utf-8-sig").splitlines(), 1):
+        line = raw.strip()
+        if comment or "<!--" in line:
+            comment = "-->" not in line
+            continue
+        mark = re.match(r"^(\x60{3,}|~{3,})", line)
+        if fence:
+            if line.startswith(fence) and not line.strip(fence[0]).strip():
+                fence = ""
+            continue
+        if mark:
+            fence = mark[1]
+            continue
+        if raw.startswith(("    ", "\t")):
+            continue
+        if re.match(r"^#{1,2}\s+", line):
+            active = None
+            for number, names in ((3, r"數據|数据|資料|样本|樣本|Data"), (6, r"失效|限制|局限|Limitations|假設|假设")):
+                if re.match(rf"^##\s+§?{number}\b.*(?:{names})", line, re.I):
+                    if number in sections:
+                        return {}
+                    active = number
+                    sections[number] = []
+            continue
+        if (not line or line.startswith(("#", "!", "<", ">")) or len(line) > 1200
+                or re.search(r"https?[:/]|www\.|!\[|<|\]\(", line, re.I)):
+            continue
+        if line.startswith("**TL;DR:**") and not sections and not claim:
+            # Numbered abstracts put the empirical result and its caveats together.
+            statement = line.split("**TL;DR:**", 1)[1].strip()
+            if "④" in statement:
+                statement = statement.rsplit("④", 1)[1].strip()
+            if 8 <= len(statement) <= 480:
+                claim = (n, statement)
+        elif active and 12 <= len(line) <= 360 and not re.fullmatch(r"[|: -]+", line):
+            sections[active].append((n, line))
+    if not claim or not sections.get(3) or not sections.get(6):
+        return {}
+
+    def find(section, pattern):
+        return next((row for row in sections[section] if re.search(pattern, row[1], re.I)), None)
+
+    selection = find(3, r"選模|选模|model selection")
+    data = [find(3, r"stage\s*2\s*(?:適配|适配)|訓練截止|训练截止|training cutoff"),
+            selection, find(3, r"主測試|主测试|main test")]
+    if not selection:
+        data.extend([find(3, r"樣本規模|样本规模|市場／頻率|市场／频率|資料來源|数据来源|dataset|sample size"),
+                     find(3, r"樣本外|样本外|測試集|测试集|hold.?out|validation")])
+    data = sorted(set(filter(None, data)))
+    limit = (find(6, r"不測經濟|不测经济|未測經濟|未测经济|非交易績效|不是可交易收益|not tested here")
+             or find(6, r"未測|未测|未驗|未验|未計|未计|未討論|未讨论|未覆蓋|未覆盖|未披露|不適用|不适用|"
+                        r"不確定性|不确定性|未核|無法|无法|不代表|依賴|依赖|失效|not (?:tested|evaluated)"))
+    if not data or not limit:
+        return {}
+    support = [{"line": n, "text": s, "kind": "條件"} for n, s in data]
+    support.append({"line": limit[0], "text": limit[1], "kind": "限制"})
+    return {"excerpt": claim[1], "line": claim[0], "support": support}
+
+
 def gather(cache, head, paths):
     evidence = {}
+    links = []
+    budget = 8 * 360
     for path in paths:
         if not path.startswith(("foundations/", "radar/", "guides/", "benchmarks/")):
             continue
-        lines = source_git(cache, "show", f"{head}:{path}").decode("utf-8-sig").splitlines()[:64]
-        abstract = next((s.strip() for s in lines if s.strip().startswith("**TL;DR:**")), "")
-        if not abstract:
-            excluded = ("#", "|", "<", ">", "-", "!", chr(96)*3)
-            abstract = next((s.strip() for s in lines if len(s.strip()) >= 55
-                             and not s.lstrip().startswith(excluded)
-                             and "http" not in s and "<" not in s), "")
-        if len(abstract) > 360:
-            ends = list(re.finditer(r"[。！？]|[.!?](?=\s|$)", abstract[:360]))
-            abstract = abstract[:ends[-1].end()] if ends else ""
-        clip = abstract
-        if not clip or any(i in clip for i in ("http", "<", "![", "www.")):
+        if Path(path).stem.lower() in ("readme", "overview"):
             continue
-        evidence[str(len(evidence) + 1)] = {"path": path, "excerpt": clip}
+        parts = evidence_from_blob(source_git(cache, "show", f"{head}:{path}"))
+        if not parts:
+            if len(links) < 3:
+                links.append(path)
+            continue
+        size = len(json.dumps(parts, ensure_ascii=False))
+        if size > budget:
+            break
+        evidence[str(len(evidence) + 1)] = {"path": path, **parts}
+        budget -= size
         if len(evidence) == 8:
             break
+    for path in links:
+        evidence[str(len(evidence) + 1)] = {"path": path}
     return evidence
 
 
@@ -105,20 +173,33 @@ def prepare(cache, baseline, head, ask):
     order = list(dict.fromkeys(p for p in history if p in paths))
     order.extend(sorted(paths - set(order)))
     evidence = gather(cache, head, order)
-    picks = select(ask(evidence), evidence) if evidence else {}
+    selectable = {k: v for k, v in evidence.items() if "excerpt" in v}
+    picks = select(ask(selectable), selectable) if selectable else {}
+    files[GUIDE] = render_guide(head, evidence, picks, bootstrap)
+    return files, bool(selectable)
+
+
+def render_guide(head, evidence, picks, bootstrap):
     scope = "首次導覽，選自近期已發布內容" if bootstrap else "選自本次同步有變更的文件"
     lines = ["# Trading Expert 閱讀重點", "", f"Handbook 提交 {head}", "",
              f"{scope}。節選來自 Handbook，涉及數據、回測或研究結論時，請循連結核對原始來源。", ""]
-    if not picks:
+    if not evidence:
         lines.append("這次沒有符合閱讀節選條件的變更。")
     for key, angle in picks.items():
         row = evidence[key]
         path = row["path"]
         url = f"{SOURCE}/blob/{head}/{quote(path, safe='/')}"
-        lines.extend([f"- **{ANGLES[angle]}** · [{safe_label(path)}]({url})",
-                      f"  > {safe_label(row['excerpt'])}"])
-    files[GUIDE] = ("\n".join(lines) + "\n").encode("utf-8")
-    return files, bool(evidence)
+        lines.append(f"- **{ANGLES[angle]}** · [{safe_label(path)}]({url})")
+        statements = [{"line": row["line"], "text": row["excerpt"], "kind": "摘要"}, *row["support"]]
+        for part in statements:
+            label = safe_label(part["text"].removeprefix("- ").strip("| ").replace("**", ""))
+            lines.append(f"  - [{part['kind']}]({url}#L{part['line']})　{label}")
+        lines.append("")
+    for row in [r for r in evidence.values() if "excerpt" not in r][:3-len(picks)]:
+        path = row["path"]
+        url = f"{SOURCE}/blob/{head}/{quote(path, safe='/')}"
+        lines.append(f"- [{safe_label(path)}]({url})　未能同時核對摘要、資料條件與限制，請見原文。")
+    return ("\n".join(lines).rstrip() + "\n").encode("utf-8")
 
 
 def run(repo, state, module, record):

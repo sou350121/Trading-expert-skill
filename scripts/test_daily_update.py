@@ -8,7 +8,9 @@ import daily_update as d
 
 
 class DailyTests(unittest.TestCase):
-    evidence = {"1": {"path": "foundations/a.md", "excerpt": "public research evidence"}}
+    evidence = {"1": {"path": "foundations/a.md", "excerpt": "public research evidence",
+                      "line": 3, "support": [{"line": 72, "text": "test data", "kind": "條件"},
+                                               {"line": 95, "text": "not tested", "kind": "限制"}]}}
 
     def test_valid_pick(self):
         self.assertEqual(d.select('{"picks":[{"id":"1","angle":"limits"}]}', self.evidence), {"1":"limits"})
